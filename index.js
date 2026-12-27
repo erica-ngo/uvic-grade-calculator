@@ -1,7 +1,19 @@
 const mainPage = document.getElementById('mainPage');
 const resultsPage = document.getElementById('resultsPage');
+const addRowBtn = document.getElementById('addRowBtn');
+const tableBody = document.querySelector('#mainPage tbody');
 const calculateBtn = document.getElementById('calculateBtn');
 const returnBtn = document.getElementById('returnBtn');
+
+addRowBtn.addEventListener('click', () => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="number"></td>
+    `;
+    tableBody.appendChild(row);
+});
 
 calculateBtn.addEventListener('click', () => {
     mainPage.classList.add('hidden');
