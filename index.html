@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVic Grade Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>    
+    <!-- Main Page -->
+    <div id="mainPage">
+        <h1>UVic Grade Calculator</h1>
+        <p id="instructions">Modify the values and click Calculate!</p>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Grade</th>
+                    <th>Weight</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" value="Project"></td>
+                    <td><input type="text" value="A"></td>
+                    <td><input type="number" value="30"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" value="Exam 1"></td>
+                    <td><input type="text" value="92"></td>
+                    <td><input type="number" value="20"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="number"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="number"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="number"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button id="addRow">Add a row</button><br><br>
+
+        <h3>OPTIONAL:</h3>
+        <label for="finalGradeGoal">Final Grade Goal:</label>
+        <input type="text" id="finalGradeGoal" value="A">
+        <br>
+        <label for="remainingWeight">Remaining Weight:</label>
+        <!-- PUT SOME NUMBER HERE -->
+        <br><br>
+
+        <button id="calculateBtn">Calculate</button>
+        <button id="clear">Clear</button>
+    </div>
+
+    <!-- Results Page (Hidden by default) -->
+    <div id="resultsPage" class="hidden">
+        <h1>Results</h1>
+
+        <h2>Current Grade: </h2>
+        <h3>Percent: <br> Letter Grade: <br> GPA Scale: </h3>
+
+        <p>hehehhahahahahohohoho</p>
+        <!-- Encouraging message -->
+
+        <button id="returnBtn">Return</button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
