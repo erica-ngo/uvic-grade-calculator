@@ -1,10 +1,26 @@
+// TODO: Separate into different js files?
+
+// TODO: Rearrange constants
 const mainPage = document.getElementById('mainPage');
 const resultsPage = document.getElementById('resultsPage');
 const addRowBtn = document.getElementById('addRowBtn');
 const tableBody = document.querySelector('#mainPage tbody');
 const calculateBtn = document.getElementById('calculateBtn');
 const returnBtn = document.getElementById('returnBtn');
-const totalWeight = document.getElementById('totalWeight'); // rearrange?
+const totalWeight = document.getElementById('totalWeight');
+
+const letterGrades = {
+    "A+": 100,
+    "A": 89,
+    "A-": 84,
+    "B+": 79,
+    "B": 76,
+    "B-": 72,
+    "C+": 69,
+    "C": 64,
+    "D": 59,
+    "F": 0
+};
 
 function updateTotalWeight() {
     const inputs = document.querySelectorAll('.weight-input');
@@ -20,6 +36,43 @@ function updateTotalWeight() {
     else {
         totalWeight.textContent = "Error: total weight exceeds 100";
     }
+}
+
+function parseGrade(text) {
+    if (text === "") return null;
+
+    const number = Number(text);
+    if (!Number.isNaN(number)) return number;
+    
+    const letter = text.toUpperCase();
+    return letter in letterGrades ? letterGrades[letter] : null;
+}
+
+function calculateGrade() {
+    const inputs = document.querySelectorAll('.grade-input');
+    const grades = [];
+
+    for (const [i, gradeInput] of inputs.entries()) {
+        const text = gradeInput.value.trim();
+        
+        const row = gradeInput.closest('tr');
+        const item = row.querySelector('input').value.trim(); 
+        const weight = row.querySelector('.weight-input').value;
+
+        if (text === "" && item === "" && weight === "") continue; // Empty rows are ok
+        
+        const grade = parseGrade(text);
+
+        if (grade == null) {
+            alert(`Please provide a valid grade for row ${i+1}.\nValid letter grades are A+, A, A-, B+, B, B-, C+, C, D, F.`);
+            // TODO: Make it display the alerts for each problematic row.
+            // TODO: Don't let it go to the next page.
+        }
+        else {
+            grades.push(grade);
+        }
+    }
+    return grades;
 }
 
 // Automatically update whenever any .weight-input changes
@@ -45,8 +98,11 @@ addRowBtn.addEventListener('click', () => {
 calculateBtn.addEventListener('click', () => {
     mainPage.classList.add('hidden');
     resultsPage.classList.remove('hidden');
+    const grades = calculateGrade();
+    allGrades.textContent = grades.join(", ");
 });
-// make sure this can catch error where everything is empty
+
+// TODO: make sure this can catch error where everything is empty
 
 returnBtn.addEventListener('click', () => {
     resultsPage.classList.add('hidden');
