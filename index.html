@@ -26,27 +26,27 @@
                 <tr>
                     <td><input type="text" value="Project"></td>
                     <td><input type="text" value="A"></td>
-                    <td><input type="number" value="30"></td>
+                    <td><input type="number" step="any" class="weight-input" value="30"></td>
                 </tr>
                 <tr>
                     <td><input type="text" value="Exam 1"></td>
                     <td><input type="text" value="92"></td>
-                    <td><input type="number" value="20"></td>
+                    <td><input type="number" step="any" class="weight-input" value="20"></td>
                 </tr>
                 <tr>
                     <td><input type="text"></td>
                     <td><input type="text"></td>
-                    <td><input type="number"></td>
+                    <td><input type="number" step="any" class="weight-input"></td>
                 </tr>
                 <tr>
                     <td><input type="text"></td>
                     <td><input type="text"></td>
-                    <td><input type="number"></td>
+                    <td><input type="number" step="any" class="weight-input"></td>
                 </tr>
                 <tr>
                     <td><input type="text"></td>
                     <td><input type="text"></td>
-                    <td><input type="number"></td>
+                    <td><input type="number" step="any" class="weight-input"></td>
                 </tr>
             </tbody>
         </table>
@@ -58,7 +58,11 @@
         <input type="text" id="finalGradeGoal" value="A">
         <br>
         <label for="remainingWeight">Remaining Weight:</label>
-        <!-- PUT SOME NUMBER HERE -->
+
+        
+        <!-- REMOVE LATER -->
+        <p>Total Weight: <span id="totalWeight">0</span></p>
+
         <br><br>
 
         <button id="calculateBtn">Calculate</button>
