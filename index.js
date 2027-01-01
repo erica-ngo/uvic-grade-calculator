@@ -7,8 +7,8 @@ const addRowBtn = document.getElementById('addRowBtn');
 const tableBody = document.querySelector('#mainPage tbody');
 const calculateBtn = document.getElementById('calculateBtn');
 const returnBtn = document.getElementById('returnBtn');
-const totalWeight = document.getElementById('totalWeight');
-
+const remainingWeight = document.getElementById('remainingWeight');
+const gradeGoalBtns = document.querySelectorAll('#gradeGoalBtn');
 const letterGrades = {
     "A+": 100,
     "A": 89,
@@ -22,68 +22,103 @@ const letterGrades = {
     "F": 0
 };
 
-function updateTotalWeight() {
+function updateRemainingWeight() {
     const inputs = document.querySelectorAll('.weight-input');
     let total = 0;
+    let remaining = 0;
 
     inputs.forEach(input => {
         total += parseFloat(input.value) || 0;
     });
     
     if (total >= 0 && total <= 100) {
-        totalWeight.textContent = Number(total.toFixed(2));
+        remainingWeight.textContent = 100 - Number(total.toFixed(2));
     }
     else {
-        totalWeight.textContent = "Error: total weight exceeds 100";
+        alert("Total weight exceeds 100.\nPlease recheck inputted weight values.");
+        remainingWeight.textContent = "ERROR";
+        // TODO: Fix the formatting on error message
     }
 }
 
-function parseGrade(text) {
-    if (text === "") return null;
+function parseGrade(textGrade) {
+    if (textGrade === "") return null;
 
-    const number = Number(text);
+    const number = Number(textGrade);
     if (!Number.isNaN(number)) return number;
     
-    const letter = text.toUpperCase();
+    const letter = textGrade.toUpperCase();
     return letter in letterGrades ? letterGrades[letter] : null;
+}
+
+function parseWeight(textWeight) {
+    if (textWeight === "") return null;
+
+    const number = Number(textWeight);
+    if (!Number.isNaN(number)) return number;
+    
+    return null;
 }
 
 function calculateGrade() {
     const inputs = document.querySelectorAll('.grade-input');
     const grades = [];
+    const weights = [];
+    let curGrade = 0;
 
     for (const [i, gradeInput] of inputs.entries()) {
-        const text = gradeInput.value.trim();
-        
         const row = gradeInput.closest('tr');
-        const item = row.querySelector('input').value.trim(); 
-        const weight = row.querySelector('.weight-input').value;
+        const item = row.querySelector('input').value.trim();
+        const textGrade = gradeInput.value.trim();
+        const textWeight = row.querySelector('.weight-input').value.trim();
 
-        if (text === "" && item === "" && weight === "") continue; // Empty rows are ok
+        if (textGrade === "" && item === "" && textWeight === "") continue; // Empty rows are ok
         
-        const grade = parseGrade(text);
+        const grade = parseGrade(textGrade);
+        const weight = parseWeight(textWeight);
 
-        if (grade == null) {
+        // Alerts are only displayed for the first problematic row.
+
+        // If item is null, alert but don't throw an error.
+        if (item === "") alert(`Item name is not specified in row ${i+1}.`);
+
+        if (grade == null || grade < 0) {
             alert(`Please provide a valid grade for row ${i+1}.\nValid letter grades are A+, A, A-, B+, B, B-, C+, C, D, F.`);
-            // TODO: Make it display the alerts for each problematic row.
+            return null;
             // TODO: Don't let it go to the next page.
         }
-        else {
-            grades.push(grade);
+
+        // If grade > 100, alert but don't throw an error.
+        if (grade > 100) alert(`Row ${i+1} has a grade that exceeds 100.`);
+
+        if (weight == null || weight < 0) {
+            alert(`Please provide a valid weight for row ${i+1}.`);
+            return null;
+            // TODO: Don't let it go to the next page.
         }
+
+        grades.push(grade);
+        weights.push(weight);
+
+        for (let i = 0; i < grades.length; i++) {
+            curGrade += grades[i] * 0.01 * weights[i];
+        }
+
+        // this will give u a percent our of 55% of the weight achived
     }
+
     return grades;
 }
 
 // Automatically update whenever any .weight-input changes
 document.addEventListener('input', event => {
     if (event.target.matches('.weight-input')) {
-        updateTotalWeight();
+        updateRemainingWeight();
     }
 });
 
-// Calculate total weight when page loads
-updateTotalWeight();
+// Calculate remaining weight when page loads
+updateRemainingWeight();
 
 addRowBtn.addEventListener('click', () => {
     const row = document.createElement('tr');
@@ -107,4 +142,13 @@ calculateBtn.addEventListener('click', () => {
 returnBtn.addEventListener('click', () => {
     resultsPage.classList.add('hidden');
     mainPage.classList.remove('hidden');
+});
+
+// TODO: Check how it works if no item name is specified. Maybe it can alert.
+
+gradeGoalBtns.forEach(button => {
+    button.addEventListener('click', () => {
+        gradeGoalBtns.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+    });
 });

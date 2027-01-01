@@ -39,6 +39,18 @@ button:active{
     background-color: rgb(247, 207, 233);
 }
 
+#gradeGoalBtn{
+    width: 40px;
+    height: 40px;
+    background-color: #26A739;
+}
+#gradeGoalBtn:hover{
+    background-color: #60b06c;
+}
+#gradeGoalBtn.active{
+    background-color: #a8cbad;
+}
+
 .hidden{
     display: none;
 }
