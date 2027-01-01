@@ -9,6 +9,7 @@ const calculateBtn = document.getElementById('calculateBtn');
 const returnBtn = document.getElementById('returnBtn');
 const remainingWeight = document.getElementById('remainingWeight');
 const gradeGoalBtns = document.querySelectorAll('#gradeGoalBtn');
+const curGradeText = document.getElementById('curGrade');
 const letterGrades = {
     "A+": 100,
     "A": 89,
@@ -64,7 +65,7 @@ function calculateGrade() {
     const inputs = document.querySelectorAll('.grade-input');
     const grades = [];
     const weights = [];
-    let curGrade = 0;
+    let totalWeight = 0;
 
     for (const [i, gradeInput] of inputs.entries()) {
         const row = gradeInput.closest('tr');
@@ -85,7 +86,6 @@ function calculateGrade() {
         if (grade == null || grade < 0) {
             alert(`Please provide a valid grade for row ${i+1}.\nValid letter grades are A+, A, A-, B+, B, B-, C+, C, D, F.`);
             return null;
-            // TODO: Don't let it go to the next page.
         }
 
         // If grade > 100, alert but don't throw an error.
@@ -94,17 +94,26 @@ function calculateGrade() {
         if (weight == null || weight < 0) {
             alert(`Please provide a valid weight for row ${i+1}.`);
             return null;
-            // TODO: Don't let it go to the next page.
         }
 
         grades.push(grade);
         weights.push(weight);
+        totalWeight += weight;
+    }
 
-        for (let i = 0; i < grades.length; i++) {
-            curGrade += grades[i] * 0.01 * weights[i];
-        }
+    if (grades.length === 0) {
+        alert("Please input values into the table.");
+        return null;
+    }
 
-        // this will give u a percent our of 55% of the weight achived
+    let sum = 0;
+
+    for (let i = 0; i < grades.length; i++) {
+        sum += grades[i] * weights[i];
+    }
+
+    if (totalWeight > 0) {
+        curGradeText.textContent = (sum / totalWeight).toFixed(1) + "%";
     }
 
     return grades;
@@ -131,20 +140,18 @@ addRowBtn.addEventListener('click', () => {
 });
 
 calculateBtn.addEventListener('click', () => {
+    const grades = calculateGrade();
+    if (grades === null) return;
+
     mainPage.classList.add('hidden');
     resultsPage.classList.remove('hidden');
-    const grades = calculateGrade();
     allGrades.textContent = grades.join(", ");
 });
-
-// TODO: make sure this can catch error where everything is empty
 
 returnBtn.addEventListener('click', () => {
     resultsPage.classList.add('hidden');
     mainPage.classList.remove('hidden');
 });
-
-// TODO: Check how it works if no item name is specified. Maybe it can alert.
 
 gradeGoalBtns.forEach(button => {
     button.addEventListener('click', () => {
